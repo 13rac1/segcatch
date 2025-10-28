@@ -81,24 +81,24 @@ sudo cp segcatch /usr/local/bin/
 ### Basic usage (capture signals and exit codes)
 
 ```bash
-segcatch -- ./your_program [args...]
+segcatch ./your_program [args...]
 ```
 
 ### With debugging (get detailed backtraces)
 
 ```bash
-segcatch --debug -- ./your_program [args...]
+segcatch --debug ./your_program [args...]
 ```
 
 ### JSON output (machine-readable format)
 
 ```bash
-segcatch --json -- ./your_program [args...]
+segcatch --json ./your_program [args...]
 ```
 
 Output JSON with backtrace:
 ```bash
-segcatch --debug --json -- ./your_program [args...]
+segcatch --debug --json ./your_program [args...]
 ```
 
 Example JSON output:
@@ -119,17 +119,17 @@ Example JSON output:
 
 Run a program that might crash:
 ```bash
-segcatch -- ./segfault_example
+segcatch ./segfault_example
 ```
 
 Run with arguments:
 ```bash
-segcatch -- ./my_app --config config.json input.txt
+segcatch ./my_app --config config.json input.txt
 ```
 
 Get detailed crash information:
 ```bash
-segcatch --debug -- ./my_app
+segcatch --debug ./my_app
 ```
 
 ### Help
@@ -170,10 +170,10 @@ When working with C++ projects in Claude Code, wrap your test commands with `seg
 ./my_tests
 
 # Use:
-segcatch --debug -- ./my_tests
+segcatch --debug ./my_tests
 
 # Or with JSON for programmatic parsing:
-segcatch --debug --json -- ./my_tests
+segcatch --debug --json ./my_tests
 ```
 
 This ensures Claude receives complete crash information and can provide accurate debugging assistance. The `--json` flag is particularly useful for automated workflows where the output needs to be parsed programmatically.
