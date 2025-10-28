@@ -1,0 +1,13 @@
+# Binaries
+segfault_example
+segfault_example_test
+segcatch/segcatch
+
+# Test artifacts
+*.out
+*.test
+coverage.html
+*.dSYM/
+
+# OS files
+.DS_Store
