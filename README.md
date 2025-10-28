@@ -135,8 +135,11 @@ segcatch --debug ./my_app
 ### Help
 
 ```bash
-segcatch --help
+segcatch --help    # Basic usage information
+segcatch --prompt  # AI agent usage guide (detailed)
 ```
+
+The `--prompt` flag shows a concise guide specifically designed for AI coding agents, including output format details, interpretation tips, and example JSON structure.
 
 ## How It Works
 
@@ -174,6 +177,11 @@ segcatch --debug ./my_tests
 
 # Or with JSON for programmatic parsing:
 segcatch --debug --json ./my_tests
+
+# View AI agent usage guide:
+segcatch --prompt
 ```
 
 This ensures Claude receives complete crash information and can provide accurate debugging assistance. The `--json` flag is particularly useful for automated workflows where the output needs to be parsed programmatically.
+
+**For AI agents:** Run `segcatch --prompt` to see a concise usage guide with output format details and interpretation tips.
