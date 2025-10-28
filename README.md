@@ -65,6 +65,11 @@ Process 12345 stopped
 go install github.com/13rac1/segcatch@latest
 ```
 
+Note: requires the Go Bin in your PATH:
+```
+export PATH=${PATH}:`go env GOPATH`/bin
+```
+
 ### Build from source
 
 ```bash
