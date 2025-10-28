@@ -10,17 +10,17 @@ import (
 
 // TestSegfaultExampleBuilds verifies that the segfault_example.cpp compiles successfully
 func TestSegfaultExampleBuilds(t *testing.T) {
-	// Get the parent directory
-	parentDir := filepath.Join("..", "segfault_example.cpp")
+	// Get the example source file
+	sourceFile := filepath.Join("examples", "segfault_example.cpp")
 
 	// Check if the source file exists
-	if _, err := os.Stat(parentDir); os.IsNotExist(err) {
-		t.Skipf("Skipping test: %s not found", parentDir)
+	if _, err := os.Stat(sourceFile); os.IsNotExist(err) {
+		t.Skipf("Skipping test: %s not found", sourceFile)
 	}
 
 	// Build the example
-	outputPath := filepath.Join("..", "segfault_example_test")
-	cmd := exec.Command("g++", "-o", outputPath, parentDir)
+	outputPath := "./segfault_example_test"
+	cmd := exec.Command("g++", "-o", outputPath, sourceFile)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("Failed to build segfault_example: %v\nOutput: %s", err, output)
@@ -38,13 +38,13 @@ func TestSegfaultExampleBuilds(t *testing.T) {
 // TestSegfaultExampleCrashes verifies that segfault_example crashes as expected
 func TestSegfaultExampleCrashes(t *testing.T) {
 	// Build the example first
-	parentDir := filepath.Join("..", "segfault_example.cpp")
-	if _, err := os.Stat(parentDir); os.IsNotExist(err) {
-		t.Skipf("Skipping test: %s not found", parentDir)
+	sourceFile := filepath.Join("examples", "segfault_example.cpp")
+	if _, err := os.Stat(sourceFile); os.IsNotExist(err) {
+		t.Skipf("Skipping test: %s not found", sourceFile)
 	}
 
-	outputPath := filepath.Join("..", "segfault_example_test")
-	cmd := exec.Command("g++", "-o", outputPath, parentDir)
+	outputPath := "./segfault_example_test"
+	cmd := exec.Command("g++", "-o", outputPath, sourceFile)
 	if err := cmd.Run(); err != nil {
 		t.Fatalf("Failed to build segfault_example: %v", err)
 	}
@@ -76,13 +76,13 @@ func TestSegfaultExampleCrashes(t *testing.T) {
 // TestSegfaultExampleWithSegcatch is a full integration test
 func TestSegfaultExampleWithSegcatch(t *testing.T) {
 	// Build segfault_example
-	parentDir := filepath.Join("..", "segfault_example.cpp")
-	if _, err := os.Stat(parentDir); os.IsNotExist(err) {
-		t.Skipf("Skipping test: %s not found", parentDir)
+	sourceFile := filepath.Join("examples", "segfault_example.cpp")
+	if _, err := os.Stat(sourceFile); os.IsNotExist(err) {
+		t.Skipf("Skipping test: %s not found", sourceFile)
 	}
 
-	outputPath := filepath.Join("..", "segfault_example_test")
-	buildCmd := exec.Command("g++", "-o", outputPath, parentDir)
+	outputPath := "./segfault_example_test"
+	buildCmd := exec.Command("g++", "-o", outputPath, sourceFile)
 	if err := buildCmd.Run(); err != nil {
 		t.Fatalf("Failed to build segfault_example: %v", err)
 	}
@@ -97,7 +97,7 @@ func TestSegfaultExampleWithSegcatch(t *testing.T) {
 	}
 
 	// Run segcatch with the example program
-	cmd := exec.Command("./segcatch", "--", outputPath)
+	cmd := exec.Command("./segcatch", outputPath)
 	output, err := cmd.CombinedOutput()
 
 	// segcatch should exit with error code (because the program crashed)
@@ -134,13 +134,13 @@ func TestDebuggerIntegration(t *testing.T) {
 	}
 
 	// Build segfault_example
-	parentDir := filepath.Join("..", "segfault_example.cpp")
-	if _, err := os.Stat(parentDir); os.IsNotExist(err) {
-		t.Skipf("Skipping test: %s not found", parentDir)
+	sourceFile := filepath.Join("examples", "segfault_example.cpp")
+	if _, err := os.Stat(sourceFile); os.IsNotExist(err) {
+		t.Skipf("Skipping test: %s not found", sourceFile)
 	}
 
-	outputPath := filepath.Join("..", "segfault_example_test")
-	buildCmd := exec.Command("g++", "-g", "-o", outputPath, parentDir) // -g for debug symbols
+	outputPath := "./segfault_example_test"
+	buildCmd := exec.Command("g++", "-g", "-o", outputPath, sourceFile) // -g for debug symbols
 	if err := buildCmd.Run(); err != nil {
 		t.Fatalf("Failed to build segfault_example: %v", err)
 	}
@@ -155,7 +155,7 @@ func TestDebuggerIntegration(t *testing.T) {
 	}
 
 	// Run segcatch with --debug flag
-	cmd := exec.Command("./segcatch", "--debug", "--", outputPath)
+	cmd := exec.Command("./segcatch", "--debug", outputPath)
 	output, err := cmd.CombinedOutput()
 
 	// segcatch should exit with error code

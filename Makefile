@@ -6,47 +6,47 @@ all: build test
 # Build segcatch
 build:
 	@echo "Building segcatch..."
-	cd segcatch && go build -o segcatch
+	go build -o segcatch
 
 # Build the segfault example
 build-example:
 	@echo "Building segfault_example..."
-	g++ -o segfault_example segfault_example.cpp
+	cd examples && g++ -o segfault_example segfault_example.cpp
 
 # Run all tests
 test:
 	@echo "Running tests..."
-	cd segcatch && go test -v
+	go test -v
 
 # Run tests with coverage
 test-coverage:
 	@echo "Running tests with coverage..."
-	cd segcatch && go test -v -coverprofile=coverage.out
-	cd segcatch && go tool cover -html=coverage.out -o coverage.html
-	@echo "Coverage report generated: segcatch/coverage.html"
+	go test -v -coverprofile=coverage.out
+	go tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report generated: coverage.html"
 
 # Run only unit tests
 test-unit:
 	@echo "Running unit tests..."
-	cd segcatch && go test -v -run "Test(GetSignalDescription|RunProgram|FormatOutput|Separator)"
+	go test -v -run "Test(GetSignalDescription|RunProgram|FormatOutput|Separator)"
 
 # Run only integration tests
 test-integration:
 	@echo "Running integration tests..."
-	cd segcatch && go test -v -run "TestSegfault|TestDebugger"
+	go test -v -run "TestSegfault|TestDebugger"
 
 # Install segcatch to GOPATH/bin
-install: build
+install:
 	@echo "Installing segcatch..."
-	cd segcatch && go install
+	go install
 
 # Clean build artifacts
 clean:
 	@echo "Cleaning..."
-	rm -f segcatch/segcatch
-	rm -f segcatch/coverage.out
-	rm -f segcatch/coverage.html
-	rm -f segfault_example
+	rm -f segcatch
+	rm -f coverage.out
+	rm -f coverage.html
+	rm -f examples/segfault_example
 	rm -f segfault_example_test
 	@echo "Clean complete"
 
@@ -54,23 +54,23 @@ clean:
 demo: build build-example
 	@echo "Running segfault_example with segcatch..."
 	@echo ""
-	cd segcatch && ./segcatch -- ../segfault_example || true
+	./segcatch ./examples/segfault_example || true
 
 # Run the segfault example with segcatch in debug mode
 demo-debug: build build-example
 	@echo "Running segfault_example with segcatch --debug..."
 	@echo ""
-	cd segcatch && ./segcatch --debug -- ../segfault_example || true
+	./segcatch --debug ./examples/segfault_example || true
 
 # Format Go code
 fmt:
 	@echo "Formatting code..."
-	cd segcatch && go fmt ./...
+	go fmt ./...
 
 # Run Go vet
 vet:
 	@echo "Running go vet..."
-	cd segcatch && go vet ./...
+	go vet ./...
 
 # Run all quality checks
 check: fmt vet test

@@ -59,20 +59,24 @@ Process 12345 stopped
 - Go 1.16 or later
 - lldb (macOS) or gdb (Linux) for debug mode
 
+### Install with go install (recommended)
+
+```bash
+go install github.com/13rac1/segcatch@latest
+```
+
 ### Build from source
 
 ```bash
+git clone https://github.com/13rac1/segcatch.git
 cd segcatch
-go build -o segcatch
+go build
 ```
 
-### Install to PATH (optional)
+### Manual installation
 
 ```bash
-# From the segcatch directory
-go install
-
-# Or copy the binary
+# After building, copy the binary to PATH
 sudo cp segcatch /usr/local/bin/
 ```
 

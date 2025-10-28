@@ -1,7 +1,7 @@
 # Binaries
-segfault_example
+examples/segfault_example
 segfault_example_test
-segcatch/segcatch
+segcatch
 
 # Test artifacts
 *.out
