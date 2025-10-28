@@ -8,6 +8,7 @@ import (
 
 func main() {
 	debug := flag.Bool("debug", false, "Enable debugger integration for detailed backtraces")
+	jsonOutput := flag.Bool("json", false, "Output results in JSON format")
 	flag.Usage = func() {
 		fmt.Fprintf(os.Stderr, "Usage: %s [options] -- program [args...]\n\n", os.Args[0])
 		fmt.Fprintf(os.Stderr, "Options:\n")
@@ -15,6 +16,8 @@ func main() {
 		fmt.Fprintf(os.Stderr, "\nExample:\n")
 		fmt.Fprintf(os.Stderr, "  %s -- ./my_program arg1 arg2\n", os.Args[0])
 		fmt.Fprintf(os.Stderr, "  %s --debug -- ./my_program arg1 arg2\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "  %s --json -- ./my_program arg1 arg2\n", os.Args[0])
+		fmt.Fprintf(os.Stderr, "  %s --debug --json -- ./my_program arg1 arg2\n", os.Args[0])
 	}
 	flag.Parse()
 
@@ -34,17 +37,28 @@ func main() {
 		os.Exit(1)
 	}
 
-	formatOutput(result)
-
+	// Get backtrace if needed
+	var backtrace string
 	if result.Signal != "" && *debug {
-		fmt.Println("\n" + separator)
-		fmt.Println("Running under debugger for detailed backtrace...")
-		fmt.Println(separator)
-
-		backtrace, err := getBacktrace(program, programArgs)
+		bt, err := getBacktrace(program, programArgs)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "Warning: Could not get backtrace: %v\n", err)
+			if !*jsonOutput {
+				fmt.Fprintf(os.Stderr, "Warning: Could not get backtrace: %v\n", err)
+			}
 		} else {
+			backtrace = bt
+		}
+	}
+
+	// Output results
+	if *jsonOutput {
+		formatOutputJSON(result, backtrace)
+	} else {
+		formatOutput(result)
+		if backtrace != "" {
+			fmt.Println("\n" + separator)
+			fmt.Println("Running under debugger for detailed backtrace...")
+			fmt.Println(separator)
 			fmt.Println(backtrace)
 		}
 	}

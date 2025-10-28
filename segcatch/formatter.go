@@ -1,7 +1,9 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -30,4 +32,42 @@ func formatOutput(result *RunResult) {
 
 	fmt.Printf("Program: %s %s\n", result.Program, strings.Join(result.Args, " "))
 	fmt.Println(separator)
+}
+
+// JSONOutput represents the JSON output format
+type JSONOutput struct {
+	ExitCode    int      `json:"exit_code"`
+	Signal      string   `json:"signal,omitempty"`
+	SignalNum   int      `json:"signal_number,omitempty"`
+	Description string   `json:"description,omitempty"`
+	Program     string   `json:"program"`
+	Args        []string `json:"args"`
+	Backtrace   string   `json:"backtrace,omitempty"`
+	Success     bool     `json:"success"`
+}
+
+// formatOutputJSON prints the execution results in JSON format
+func formatOutputJSON(result *RunResult, backtrace string) {
+	output := JSONOutput{
+		ExitCode: result.ExitCode,
+		Program:  result.Program,
+		Args:     result.Args,
+		Success:  result.ExitCode == 0 && result.Signal == "",
+	}
+
+	if result.Signal != "" {
+		output.Signal = result.Signal
+		output.SignalNum = result.SignalNum
+		output.Description = getSignalDescription(result.Signal)
+	}
+
+	if backtrace != "" {
+		output.Backtrace = backtrace
+	}
+
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetIndent("", "  ")
+	if err := encoder.Encode(output); err != nil {
+		fmt.Fprintf(os.Stderr, "Error encoding JSON: %v\n", err)
+	}
 }

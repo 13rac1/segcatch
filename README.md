@@ -90,6 +90,31 @@ segcatch -- ./your_program [args...]
 segcatch --debug -- ./your_program [args...]
 ```
 
+### JSON output (machine-readable format)
+
+```bash
+segcatch --json -- ./your_program [args...]
+```
+
+Output JSON with backtrace:
+```bash
+segcatch --debug --json -- ./your_program [args...]
+```
+
+Example JSON output:
+```json
+{
+  "exit_code": -1,
+  "signal": "segmentation fault",
+  "signal_number": 11,
+  "description": "Invalid memory access (null pointer or bad address)",
+  "program": "./my_program",
+  "args": ["arg1", "arg2"],
+  "backtrace": "frame #0: 0x100000538 my_program`main at main.cpp:42\n...",
+  "success": false
+}
+```
+
 ### Examples
 
 Run a program that might crash:
@@ -146,6 +171,9 @@ When working with C++ projects in Claude Code, wrap your test commands with `seg
 
 # Use:
 segcatch --debug -- ./my_tests
+
+# Or with JSON for programmatic parsing:
+segcatch --debug --json -- ./my_tests
 ```
 
-This ensures Claude receives complete crash information and can provide accurate debugging assistance.
+This ensures Claude receives complete crash information and can provide accurate debugging assistance. The `--json` flag is particularly useful for automated workflows where the output needs to be parsed programmatically.
